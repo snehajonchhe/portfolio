@@ -62,9 +62,9 @@ export default function Home() {
             <a href={portfolioData.socials.linkedin} target="_blank" rel="noreferrer" className="bento-social-icon" aria-label="LinkedIn">
               <Linkedin size={16} />
             </a>
-            <a href={portfolioData.socials.twitter} target="_blank" rel="noreferrer" className="bento-social-icon" aria-label="Twitter">
+            {/* <a href={portfolioData.socials.twitter} target="_blank" rel="noreferrer" className="bento-social-icon" aria-label="Twitter">
               <Twitter size={16} />
-            </a>
+            </a> */}
           </div>
         </div>
 
@@ -128,7 +128,7 @@ export default function Home() {
             </div>
             <div className="stat-item">
               <span className="stat-value">3.8</span>
-              <span className="stat-label">GPA Score</span>
+              <span className="stat-label">GPA Score (+2)</span>
             </div>
           </div>
         </div>
