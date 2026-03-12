@@ -11,8 +11,6 @@ export default function Navbar() {
     const links = [
         { name: 'Home', path: '/' },
         { name: 'About', path: '/about' },
-        { name: 'Education', path: '/education' },
-        { name: 'Skills', path: '/skills' },
         { name: 'Projects', path: '/projects' },
         { name: 'Resume', path: '/resume' }
     ];
@@ -23,16 +21,15 @@ export default function Navbar() {
         <nav className="navbar">
             <div className="container nav-container">
                 <Link href="/" className="nav-logo" onClick={() => setIsOpen(false)}>
-                    <span className="text-gradient">Muskan</span>.
+                    <span style={{ color: 'var(--primary)' }}>Muskan</span>.
                 </Link>
 
-                {/* Mobile Menu Toggle Button */}
                 <button
                     className="mobile-menu-btn"
                     onClick={toggleMenu}
                     aria-label="Toggle menu"
                 >
-                    {isOpen ? <X size={24} /> : <Menu size={24} />}
+                    {isOpen ? <X size={22} /> : <Menu size={22} />}
                 </button>
 
                 <ul className={`nav-links ${isOpen ? 'active' : ''}`}>

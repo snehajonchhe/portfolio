@@ -16,7 +16,7 @@ export default function RootLayout({
     <html lang="en">
       <body>
         <Navbar />
-        <main style={{ paddingTop: '80px' }}>{children}</main>
+        <main style={{ paddingTop: '72px' }}>{children}</main>
         <footer>
           <div className="container">
             <p>&copy; {new Date().getFullYear()} Muskan Jonchhe. All rights reserved.</p>
