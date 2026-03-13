@@ -1,8 +1,10 @@
+'use client';
+
 import Link from 'next/link';
 import { portfolioData } from '@/data/portfolioData';
 import {
-  MapPin, Mail, Phone, ChevronRight, Github, Linkedin, Twitter,
-  Code, Database, Layout, Wrench, GraduationCap, ArrowRight
+  MapPin, Mail, Phone, ChevronRight, Github, Linkedin,
+  Code, Database, Layout, Wrench, ArrowRight
 } from 'lucide-react';
 
 /* Map skill names to icons */
@@ -32,161 +34,161 @@ const allSkills = Object.values(portfolioData.skills).flat();
 
 export default function Home() {
   return (
-    <div className="container page-transition">
+    <div className="container reveal" style={{ padding: '6rem 0' }}>
       <div className="bento-grid">
 
         {/* ── Profile Card ── */}
-        <div className="bento-card bento-profile">
-          <img
-            src="https://garimabanepali.com.np/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fgarima-profile.6b67f4da.png&w=640&q=75"
-            alt="Muskan Jonchhe"
-            className="bento-profile-img"
-          />
-          <h1 className="bento-profile-name">{portfolioData.name}</h1>
-          <p className="bento-profile-role">{portfolioData.role}</p>
-          <p className="bento-profile-bio">{portfolioData.description}</p>
-
-          <div className="bento-profile-actions">
-            <Link href="/resume" className="btn btn-primary" style={{ fontSize: '0.82rem', padding: '0.55rem 1.1rem' }}>
-              View Resume
-            </Link>
-            <Link href="/projects" className="btn btn-outline" style={{ fontSize: '0.82rem', padding: '0.55rem 1.1rem' }}>
-              My Projects
-            </Link>
+        <div className="card bento-profile" style={{ gridColumn: 'span 4', gridRow: 'span 2' }}>
+          <div style={{ position: 'relative', width: '120px', height: '120px', margin: '0 auto 1.5rem' }}>
+            <div className="initial-avatar" style={{ width: '100%', height: '100%', fontSize: '2.5rem' }}>MJ</div>
           </div>
-
-          <div className="bento-socials">
-            <a href={portfolioData.socials.github} target="_blank" rel="noreferrer" className="bento-social-icon" aria-label="GitHub">
-              <Github size={16} />
-            </a>
-            <a href={portfolioData.socials.linkedin} target="_blank" rel="noreferrer" className="bento-social-icon" aria-label="LinkedIn">
-              <Linkedin size={16} />
-            </a>
-            {/* <a href={portfolioData.socials.twitter} target="_blank" rel="noreferrer" className="bento-social-icon" aria-label="Twitter">
-              <Twitter size={16} />
-            </a> */}
+          <h1 style={{ textAlign: 'center', fontSize: '2rem', marginBottom: '0.5rem' }}>{portfolioData.name}</h1>
+          <p className="mono" style={{ textAlign: 'center', color: 'var(--primary)', marginBottom: '1.5rem' }}>{portfolioData.role}</p>
+          <p style={{ textAlign: 'center', color: 'var(--text-secondary)', fontSize: '0.95rem', lineHeight: '1.6', marginBottom: '1.5rem' }}>
+            {portfolioData.description}
+          </p>
+          <div style={{ textAlign: 'center', color: 'var(--text-muted)', fontSize: '0.85rem' }}>
+            <MapPin size={14} style={{ display: 'inline', marginRight: '0.4rem' }} /> {portfolioData.location}
           </div>
         </div>
 
         {/* ── Education Card ── */}
-        <div className="bento-card bento-education">
-          <div className="bento-card-header">
-            <h2 className="bento-card-title">Education</h2>
-            <Link href="/education" className="bento-card-link">
-              Details <ArrowRight size={14} />
+        <div className="card bento-education" style={{ gridColumn: 'span 8' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
+            <h2 className="title" style={{ fontSize: '1.5rem', margin: 0 }}>Education</h2>
+            <Link href="/resume" style={{ color: 'var(--primary)', fontSize: '0.85rem', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+              DETAILS <ArrowRight size={14} />
             </Link>
           </div>
 
-          <div className="bento-edu-list">
-            {portfolioData.education.slice(0, 3).map((edu) => (
-              <div key={edu.id} className="bento-edu-item">
-                <span className="bento-edu-date">{edu.duration.split(' - ')[0]}–{edu.duration.split(' - ')[1] || 'Present'}</span>
-                <div className="bento-edu-info">
-                  <h4>{edu.degree}</h4>
-                  <p>{edu.institution}</p>
+          <div style={{ display: 'grid', gap: '1rem' }}>
+            {portfolioData.education.map((edu) => (
+              <div key={edu.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', padding: '1rem', background: 'var(--background)', borderRadius: '12px' }}>
+                <div style={{ display: 'flex', gap: '1rem' }}>
+                  <div style={{ padding: '0.6rem', background: '#dcfce7', borderRadius: '10px', color: '#1a6b4a', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <GraduationCap size={20} />
+                  </div>
+                  <div>
+                    <h4 style={{ fontSize: '1rem', marginBottom: '0.2rem' }}>{edu.degree}</h4>
+                    <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>{edu.institution}</p>
+                  </div>
+                </div>
+                <div style={{ textAlign: 'right' }}>
+                  <span className="mono" style={{ fontSize: '0.7rem', display: 'block', marginBottom: '0.2rem' }}>{edu.duration}</span>
+                  {edu.id === 1 && <span className="badge" style={{ fontSize: '0.65rem', background: 'var(--surface)', color: 'var(--primary)', border: '1px solid var(--primary)' }}>IN PROGRESS</span>}
+                  {edu.id === 2 && <span className="badge" style={{ fontSize: '0.65rem', background: 'var(--surface)', color: 'var(--primary)', border: '1px solid var(--primary)' }}>3.8 GPA</span>}
                 </div>
               </div>
             ))}
           </div>
         </div>
 
-
-
-        {/* ── Projects Card ── */}
-        <div className="bento-card bento-projects">
-          <div className="bento-card-header">
-            <h2 className="bento-card-title">Recent Projects</h2>
-            <Link href="/projects" className="bento-card-link">
-              All Projects <ArrowRight size={14} />
-            </Link>
-          </div>
-
-          <div className="bento-project-list">
-            {portfolioData.projects.slice(0, 4).map((project) => (
-              <div key={project.id} className="bento-project-thumb">
-                <img src={project.image} alt={project.title} />
-                <span className="bento-project-label">{project.title}</span>
+        {/* ── Stats Box ── */}
+        <div className="card bento-stats" style={{ gridColumn: 'span 4' }}>
+           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', height: '100%' }}>
+              <div style={{ textAlign: 'center', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+                <span style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--primary)' }}>3.8</span>
+                <span className="mono" style={{ fontSize: '0.6rem' }}>GPA (+2)</span>
               </div>
-            ))}
-          </div>
-        </div>
-
-        {/* ── Stats Card ── */}
-        <div className="bento-card bento-stats">
-          <div className="stats-grid">
-            <div className="stat-item">
-              <span className="stat-value">+3</span>
-              <span className="stat-label">Years Study</span>
-            </div>
-            <div className="stat-item">
-              <span className="stat-value">+12</span>
-              <span className="stat-label">Projects</span>
-            </div>
-            <div className="stat-item">
-              <span className="stat-value">+15</span>
-              <span className="stat-label">Skills</span>
-            </div>
-            <div className="stat-item">
-              <span className="stat-value">3.8</span>
-              <span className="stat-label">GPA Score (+2)</span>
-            </div>
-          </div>
+              <div style={{ textAlign: 'center', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+                <span style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--primary)' }}>+10</span>
+                <span className="mono" style={{ fontSize: '0.6rem' }}>PROJECTS</span>
+              </div>
+           </div>
         </div>
 
         {/* ── Skills Card ── */}
-        <div className="bento-card bento-skills">
-          <div className="bento-card-header">
-            <h2 className="bento-card-title">My Skills</h2>
-            <Link href="/skills" className="bento-card-link">
-              View All <ArrowRight size={14} />
+        <div className="card bento-skills" style={{ gridColumn: 'span 4' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
+            <h2 className="title" style={{ fontSize: '1.5rem', margin: 0 }}>Skills</h2>
+            <Link href="/skills" style={{ color: 'var(--primary)', fontSize: '0.85rem', fontWeight: 600 }}>
+              <ArrowRight size={18} />
             </Link>
           </div>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+            {allSkills.slice(0, 8).map(s => (
+              <span key={s} className="badge" style={{ fontSize: '0.7rem' }}>{s}</span>
+            ))}
+            <span className="badge" style={{ fontSize: '0.7rem', opacity: 0.5 }}>+{allSkills.length - 8} MORE</span>
+          </div>
+        </div>
 
-          <div className="bento-skills-grid">
-            {allSkills.map((skill) => (
-              <div key={skill} className="bento-skill-item">
-                <div className="bento-skill-icon">
-                  {skillIcons[skill] || <Code size={18} />}
+        {/* ── Projects Preview (Expanded) ── */}
+        <div className="card bento-projects" style={{ gridColumn: 'span 12' }}>
+           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
+            <h2 className="title" style={{ fontSize: '1.5rem', margin: 0 }}>Featured Work</h2>
+            <Link href="/projects" style={{ color: 'var(--primary)', fontSize: '0.85rem', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+              VIEW ALL <ArrowRight size={18} />
+            </Link>
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '1.5rem' }}>
+            {portfolioData.projects.slice(0, 4).map(p => (
+              <div key={p.id} style={{ background: 'var(--background)', borderRadius: '12px', overflow: 'hidden', border: '1px solid var(--border)' }}>
+                <div style={{ aspectRatio: '16/9', overflow: 'hidden' }}>
+                  <img src={p.image} alt={p.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                 </div>
-                <span className="bento-skill-name">{skill}</span>
+                <div style={{ padding: '1rem' }}>
+                  <h4 style={{ fontSize: '1rem', marginBottom: '0.4rem' }}>{p.title}</h4>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
+                    {p.techStack.slice(0, 3).map(tech => (
+                      <span key={tech} className="mono" style={{ fontSize: '0.65rem', color: 'var(--primary)' }}>#{tech}</span>
+                    ))}
+                  </div>
+                </div>
               </div>
             ))}
           </div>
         </div>
 
-        {/* ── Contact Card ── */}
-        <div className="bento-card bento-contact">
-          <div className="bento-contact-marquee">
-            Available for Opportunities · Open to Collaborate
+        {/* ── Contact Card (Expanded) ── */}
+        <div className="card bento-contact" style={{ gridColumn: 'span 12', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '2rem', flexWrap: 'wrap' }}>
+          <div>
+            <h2 className="title" style={{ fontSize: '2rem', marginBottom: '0.5rem' }}>Let&apos;s Work Together</h2>
+            <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem' }}>Open for opportunities and collaborations.</p>
           </div>
-
-          <h2 className="bento-contact-heading">
-            Let&apos;s 👋<br />Work Together
-          </h2>
-
-          <div className="bento-contact-details">
-            <div className="bento-contact-item">
-              <Mail size={15} />
-              <span>{portfolioData.email}</span>
+          
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '2rem' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
+               <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', color: 'var(--text-main)', fontWeight: 500 }}>
+                <Mail size={18} style={{ color: 'var(--primary)' }} /> <span style={{ fontSize: '0.95rem' }}>{portfolioData.email}</span>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', color: 'var(--text-main)', fontWeight: 500 }}>
+                <Phone size={18} style={{ color: 'var(--primary)' }} /> <span style={{ fontSize: '0.95rem' }}>{portfolioData.phone}</span>
+              </div>
             </div>
-            <div className="bento-contact-item">
-              <Phone size={15} />
-              <span>{portfolioData.phone}</span>
-            </div>
-            <div className="bento-contact-item">
-              <MapPin size={15} />
-              <span>{portfolioData.location}</span>
-            </div>
-          </div>
 
-          <div className="bento-contact-cta">
-            <a href={`mailto:${portfolioData.email}`} className="btn btn-primary" style={{ width: '100%', justifyContent: 'center' }}>
-              Get In Touch <ChevronRight size={16} />
-            </a>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
+              <a href={portfolioData.socials.linkedin} target="_blank" rel="noreferrer" style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', color: 'var(--text-main)', fontWeight: 500 }}>
+                <Linkedin size={18} style={{ color: 'var(--primary)' }} /> <span style={{ fontSize: '0.95rem' }}>Connect on LinkedIn</span>
+              </a>
+              <a href={`mailto:${portfolioData.email}`} className="btn btn-primary" style={{ padding: '0.6rem 1.5rem' }}>
+                SAY HELLO <ChevronRight size={16} />
+              </a>
+            </div>
           </div>
         </div>
 
       </div>
+
+      <style jsx>{`
+        .bento-grid {
+          display: grid;
+          grid-template-columns: repeat(12, 1fr);
+          grid-template-rows: repeat(2, auto);
+          gap: 1.5rem;
+        }
+        @media (max-width: 900px) {
+          .bento-grid {
+            grid-template-columns: 1fr;
+          }
+          .bento-contact {
+            flex-direction: column;
+            align-items: flex-start !important;
+          }
+        }
+      `}</style>
     </div>
   );
 }
+
+import { GraduationCap } from 'lucide-react';

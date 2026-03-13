@@ -14,9 +14,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=DM+Mono:ital,wght@0,300..500;0,300..500&display=swap" rel="stylesheet" />
+      </head>
       <body>
         <Navbar />
-        <main style={{ paddingTop: '72px' }}>{children}</main>
+        <main style={{ paddingTop: '80px' }}>{children}</main>
         <footer>
           <div className="container">
             <p>&copy; {new Date().getFullYear()} Muskan Jonchhe. All rights reserved.</p>

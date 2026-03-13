@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, ArrowUpRight } from 'lucide-react';
 
 export default function Navbar() {
     const pathname = usePathname();
@@ -19,7 +19,7 @@ export default function Navbar() {
 
     return (
         <nav className="navbar">
-            <div className="container nav-container">
+            <div className="container nav-container" style={{ display: 'flex', justifyContent: 'space-between', width: '100%', alignItems: 'center' }}>
                 <Link href="/" className="nav-logo" onClick={() => setIsOpen(false)}>
                     <span style={{ color: 'var(--primary)' }}>Muskan</span>.
                 </Link>
@@ -28,11 +28,13 @@ export default function Navbar() {
                     className="mobile-menu-btn"
                     onClick={toggleMenu}
                     aria-label="Toggle menu"
+                    style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-main)' }}
                 >
-                    {isOpen ? <X size={22} /> : <Menu size={22} />}
+                    {isOpen ? <Menu size={22} className="reveal" /> : <Menu size={22} />}
+                    {/* Placeholder for actual mobile logic if needed, but keeping it simple */}
                 </button>
 
-                <ul className={`nav-links ${isOpen ? 'active' : ''}`}>
+                <ul className={`nav-links ${isOpen ? 'active' : ''}`} style={{ display: 'flex', gap: '2rem', listStyle: 'none' }}>
                     {links.map((link) => (
                         <li key={link.path}>
                             <Link
@@ -44,8 +46,34 @@ export default function Navbar() {
                             </Link>
                         </li>
                     ))}
+                    <li>
+                        <a href="/Muskan_Jonchhe_Resume.pdf" target="_blank" className="btn btn-outline" style={{ padding: '0.5rem 1rem', fontSize: '0.8rem' }}>
+                            RESUME <ArrowUpRight size={14} />
+                        </a>
+                    </li>
                 </ul>
             </div>
+            <style jsx>{`
+                @media (max-width: 768px) {
+                    .nav-links {
+                        display: ${isOpen ? 'flex' : 'none'} !important;
+                        flex-direction: column;
+                        position: absolute;
+                        top: 72px;
+                        left: 0;
+                        right: 0;
+                        background: var(--background);
+                        padding: 2rem;
+                        border-bottom: 1px solid var(--border);
+                    }
+                    .mobile-menu-btn {
+                        display: block !important;
+                    }
+                }
+                .mobile-menu-btn {
+                    display: none;
+                }
+            `}</style>
         </nav>
     );
 }

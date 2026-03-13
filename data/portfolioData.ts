@@ -18,21 +18,22 @@ export const portfolioData = {
             institution: "Tribhuwan University - Khwopa College of Engineering",
             degree: "Bachelor of Science in Computer Engineering",
             duration: "2022 - Present",
-            description: "Focusing on software engineering, data structures, algorithms, and microprocessors."
+            description: "In Progress: Currently pursuing a degree in Computer Engineering. Focusing on software engineering, data structures, algorithms, and microprocessors.",
+            status: "In Progress"
         },
         {
             id: 2,
             institution: "NEB/HSEB - Uniglobe College",
             degree: "Higher Secondary School Certificate - Science Stream",
             duration: "2018 - 2022",
-            description: "Graduated with honors. Participated in multiple national-level coding competitions and math olympiads. Active alumini as IT Club Member"
+            description: "Graduated with honors. GPA 3.8/4.0. Participated in multiple national-level coding competitions and math olympiads. Active alumini as IT Club Member"
         },
         {
             id: 3,
             institution: "NEB/HSEB - Sainik Awasiya School Bhaktapur",
             degree: "Secondary Educational Examination",
             duration: "2011 - 2018",
-            description: "Graduated with honors. Participated in multiple national-level coding competitions and math olympiads."
+            description: "Completed Secondary Education Examination (SEE) with strong academic performance. Actively participated in school-level academic and extracurricular activities."
         }
     ],
     skills: {
