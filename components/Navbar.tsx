@@ -12,29 +12,28 @@ export default function Navbar() {
         { name: 'Home', path: '/' },
         { name: 'About', path: '/about' },
         { name: 'Projects', path: '/projects' },
-        { name: 'Resume', path: '/resume' }
+        { name: 'Resume', path: '/resume' },
+        { name: 'Contact', path: '/contact' }
     ];
 
     const toggleMenu = () => setIsOpen(!isOpen);
 
     return (
         <nav className="navbar">
-            <div className="container nav-container" style={{ display: 'flex', justifyContent: 'space-between', width: '100%', alignItems: 'center' }}>
+            <div className="container nav-container">
                 <Link href="/" className="nav-logo" onClick={() => setIsOpen(false)}>
-                    <span style={{ color: 'var(--primary)' }}>Muskan</span>.
+                    Muskan<span style={{ color: 'var(--primary)' }}>.</span>
                 </Link>
 
                 <button
                     className="mobile-menu-btn"
                     onClick={toggleMenu}
                     aria-label="Toggle menu"
-                    style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-main)' }}
                 >
-                    {isOpen ? <Menu size={22} className="reveal" /> : <Menu size={22} />}
-                    {/* Placeholder for actual mobile logic if needed, but keeping it simple */}
+                    {isOpen ? <X size={24} /> : <Menu size={24} />}
                 </button>
 
-                <ul className={`nav-links ${isOpen ? 'active' : ''}`} style={{ display: 'flex', gap: '2rem', listStyle: 'none' }}>
+                <ul className={`nav-links ${isOpen ? 'active' : ''}`}>
                     {links.map((link) => (
                         <li key={link.path}>
                             <Link
@@ -48,27 +47,6 @@ export default function Navbar() {
                     ))}
                 </ul>
             </div>
-            <style jsx>{`
-                @media (max-width: 768px) {
-                    .nav-links {
-                        display: ${isOpen ? 'flex' : 'none'} !important;
-                        flex-direction: column;
-                        position: absolute;
-                        top: 72px;
-                        left: 0;
-                        right: 0;
-                        background: var(--background);
-                        padding: 2rem;
-                        border-bottom: 1px solid var(--border);
-                    }
-                    .mobile-menu-btn {
-                        display: block !important;
-                    }
-                }
-                .mobile-menu-btn {
-                    display: none;
-                }
-            `}</style>
         </nav>
     );
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import Navbar from '@/components/Navbar';
+import { Github, Linkedin } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Muskan Jonchhe | Portfolio',
@@ -23,8 +24,19 @@ export default function RootLayout({
         <Navbar />
         <main style={{ paddingTop: '80px' }}>{children}</main>
         <footer>
-          <div className="container">
-            <p>&copy; {new Date().getFullYear()} Muskan Jonchhe. All rights reserved.</p>
+          <div className="container footer-content">
+            <div className="footer-info">
+              <p>&copy; {new Date().getFullYear()} Muskan Jonchhe. All rights reserved.</p>
+              <p style={{ fontSize: '0.8rem', marginTop: '0.4rem' }}>Based in Bhaktapur, Nepal</p>
+            </div>
+            <div className="footer-socials">
+              <a href="https://github.com/snehajonchhe" target="_blank" rel="noreferrer" className="footer-link">
+                <Github size={20} />
+              </a>
+              <a href="https://www.linkedin.com/in/muskan-jonchhe-3839753b6/" target="_blank" rel="noreferrer" className="footer-link">
+                <Linkedin size={20} />
+              </a>
+            </div>
           </div>
         </footer>
       </body>

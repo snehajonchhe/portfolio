@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { portfolioData } from '@/data/portfolioData';
 import {
   MapPin, Mail, Phone, ChevronRight, Github, Linkedin,
-  Code, Database, Layout, Wrench, ArrowRight
+  Code, Database, Layout, Wrench, ArrowRight, ArrowUpRight
 } from 'lucide-react';
 
 /* Map skill names to icons */
@@ -40,7 +40,7 @@ export default function Home() {
         {/* ── Profile Card ── */}
         <div className="card bento-profile" style={{ gridColumn: 'span 4', gridRow: 'span 2' }}>
           <div style={{ position: 'relative', width: '120px', height: '120px', margin: '0 auto 1.5rem' }}>
-            <div className="initial-avatar" style={{ width: '100%', height: '100%', fontSize: '2.5rem' }}>MJ</div>
+            <div className="initial-avatar" style={{ width: '100%', height: '100%' }}>MJ</div>
           </div>
           <h1 style={{ textAlign: 'center', fontSize: '2rem', marginBottom: '0.5rem' }}>{portfolioData.name}</h1>
           <p className="mono" style={{ textAlign: 'center', color: 'var(--primary)', marginBottom: '1.5rem' }}>{portfolioData.role}</p>
@@ -84,17 +84,17 @@ export default function Home() {
         </div>
 
         {/* ── Stats Box ── */}
-        <div className="card bento-stats" style={{ gridColumn: 'span 4' }}>
-           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', height: '100%' }}>
-              <div style={{ textAlign: 'center', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-                <span style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--primary)' }}>3.8</span>
-                <span className="mono" style={{ fontSize: '0.6rem' }}>GPA (+2)</span>
-              </div>
-              <div style={{ textAlign: 'center', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-                <span style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--primary)' }}>+10</span>
-                <span className="mono" style={{ fontSize: '0.6rem' }}>PROJECTS</span>
-              </div>
-           </div>
+        <div className="card bento-stats" style={{ gridColumn: 'span 4', padding: '1.5rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.5rem', height: '100%', alignItems: 'center' }}>
+            <div style={{ textAlign: 'center', borderRight: '1px solid var(--border)' }}>
+              <span style={{ fontSize: '2.2rem', fontWeight: 800, color: 'var(--primary)', display: 'block', lineHeight: 1 }}>3.8</span>
+              <span className="mono" style={{ fontSize: '0.75rem', marginTop: '0.5rem', display: 'block', letterSpacing: '1px' }}>GPA (+2)</span>
+            </div>
+            <div style={{ textAlign: 'center' }}>
+              <span style={{ fontSize: '2.2rem', fontWeight: 800, color: 'var(--primary)', display: 'block', lineHeight: 1 }}>+10</span>
+              <span className="mono" style={{ fontSize: '0.75rem', marginTop: '0.5rem', display: 'block', letterSpacing: '1px' }}>PROJECTS</span>
+            </div>
+          </div>
         </div>
 
         {/* ── Skills Card ── */}
@@ -115,7 +115,7 @@ export default function Home() {
 
         {/* ── Projects Preview (Expanded) ── */}
         <div className="card bento-projects" style={{ gridColumn: 'span 12' }}>
-           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
             <h2 className="title" style={{ fontSize: '1.5rem', margin: 0 }}>Featured Work</h2>
             <Link href="/projects" style={{ color: 'var(--primary)', fontSize: '0.85rem', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
               VIEW ALL <ArrowRight size={18} />
@@ -143,27 +143,34 @@ export default function Home() {
         {/* ── Contact Card (Expanded) ── */}
         <div className="card bento-contact" style={{ gridColumn: 'span 12', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '2rem', flexWrap: 'wrap' }}>
           <div>
-            <h2 className="title" style={{ fontSize: '2rem', marginBottom: '0.5rem' }}>Let&apos;s Work Together</h2>
-            <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem' }}>Open for opportunities and collaborations.</p>
+            <h2 className="title" style={{ fontSize: '2.5rem', marginBottom: '0.8rem', color: 'var(--primary)' }}>Let&apos;s Work Together</h2>
+            <p style={{ color: 'var(--text-secondary)', fontSize: '1rem', lineHeight: '1.6' }}>
+              Currently seeking new opportunities and collaborations. Have a project in mind or just want to say hi?
+            </p>
           </div>
-          
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '2rem' }}>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
-               <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', color: 'var(--text-main)', fontWeight: 500 }}>
-                <Mail size={18} style={{ color: 'var(--primary)' }} /> <span style={{ fontSize: '0.95rem' }}>{portfolioData.email}</span>
+
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.8rem', alignItems: 'center' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.2rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                <div style={{ background: 'rgba(168, 137, 108, 0.1)', padding: '0.6rem', borderRadius: '10px', color: 'var(--primary)', display: 'flex' }}><Mail size={18} /></div>
+                <span style={{ fontSize: '0.95rem', fontWeight: 500 }}>{portfolioData.email}</span>
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', color: 'var(--text-main)', fontWeight: 500 }}>
-                <Phone size={18} style={{ color: 'var(--primary)' }} /> <span style={{ fontSize: '0.95rem' }}>{portfolioData.phone}</span>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                <div style={{ background: 'rgba(168, 137, 108, 0.1)', padding: '0.6rem', borderRadius: '10px', color: 'var(--primary)', display: 'flex' }}><Phone size={18} /></div>
+                <span style={{ fontSize: '0.95rem', fontWeight: 500 }}>{portfolioData.phone}</span>
               </div>
             </div>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
-              <a href={portfolioData.socials.linkedin} target="_blank" rel="noreferrer" style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', color: 'var(--text-main)', fontWeight: 500 }}>
-                <Linkedin size={18} style={{ color: 'var(--primary)' }} /> <span style={{ fontSize: '0.95rem' }}>Connect on LinkedIn</span>
+            <div className="divider desktop-only" style={{ height: '60px', width: '1px', background: 'var(--border)' }}></div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.2rem' }}>
+              <a href={portfolioData.socials.linkedin} target="_blank" rel="noreferrer" style={{ display: 'flex', alignItems: 'center', gap: '1rem', color: 'var(--text-main)' }}>
+                <div style={{ background: 'rgba(168, 137, 108, 0.1)', padding: '0.6rem', borderRadius: '10px', color: 'var(--primary)', display: 'flex' }}><Linkedin size={18} /></div>
+                <span style={{ fontSize: '0.95rem', fontWeight: 500 }}>LinkedIn</span>
               </a>
-              <a href={`mailto:${portfolioData.email}`} className="btn btn-primary" style={{ padding: '0.6rem 1.5rem' }}>
-                SAY HELLO <ChevronRight size={16} />
-              </a>
+              <Link href="/contact" className="btn btn-primary" style={{ padding: '0.7rem 1.8rem', fontSize: '0.85rem' }}>
+                GET IN TOUCH <ArrowUpRight size={16} />
+              </Link>
             </div>
           </div>
         </div>
@@ -184,6 +191,10 @@ export default function Home() {
           .bento-contact {
             flex-direction: column;
             align-items: flex-start !important;
+            padding: 2rem !important;
+          }
+          .desktop-only {
+            display: none;
           }
         }
       `}</style>

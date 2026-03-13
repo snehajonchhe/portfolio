@@ -7,8 +7,8 @@ export default function Resume() {
     return (
         <div className="container reveal" style={{ padding: '6rem 1.5rem' }}>
             <div style={{ maxWidth: '900px', margin: '0 auto' }}>
-                
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '3rem' }}>
+
+                <div className="print-hide" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '3rem' }}>
                     <h1 className="title">Resume</h1>
                     <button className="btn btn-primary" onClick={() => window.print()}>
                         <Download size={18} /> DOWNLOAD PDF
@@ -19,15 +19,15 @@ export default function Resume() {
                     <header style={{ textAlign: 'center', marginBottom: '3.5rem', borderBottom: '1px solid var(--border)', paddingBottom: '3rem' }}>
                         <h1 style={{ fontSize: '2.5rem', marginBottom: '0.5rem' }}>{portfolioData.name}</h1>
                         <p className="mono" style={{ color: 'var(--primary)', marginBottom: '1.5rem' }}>{portfolioData.role}</p>
-                        
-                        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '2rem', fontSize: '0.9rem', color: 'var(--text-muted)' }}>
-                            <span style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><Mail size={16} /> {portfolioData.email}</span>
-                            <span style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><Phone size={16} /> {portfolioData.phone}</span>
-                            <span style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><MapPin size={16} /> {portfolioData.location}</span>
+
+                        <div className="contact-info" style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '2rem', fontSize: '0.9rem', color: 'var(--text-muted)' }}>
+                            <span className="contact-item" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><Mail size={16} /> {portfolioData.email}</span>
+                            <span className="contact-item" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><Phone size={16} /> {portfolioData.phone}</span>
+                            <span className="contact-item" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><MapPin size={16} /> {portfolioData.location}</span>
                         </div>
-                        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '1.5rem', fontSize: '0.9rem', color: 'var(--text-muted)', marginTop: '1rem' }}>
-                            <a href={portfolioData.socials.github} target="_blank" rel="noreferrer" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><Github size={16} /> GitHub</a>
-                            <a href={portfolioData.socials.linkedin} target="_blank" rel="noreferrer" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><Linkedin size={16} /> LinkedIn</a>
+                        <div className="header-socials" style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '1.5rem', fontSize: '0.9rem', color: 'var(--text-muted)', marginTop: '1rem' }}>
+                            <span className="contact-item" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><Github size={16} /> <a href={portfolioData.socials.github} target="_blank" rel="noreferrer" className="contact-item" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--text-secondary)', textDecoration: 'none' }}> GitHub</a></span>
+                            <span className="contact-item" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><Linkedin size={16} /> <a href={portfolioData.socials.linkedin} target="_blank" rel="noreferrer" className="contact-item" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--text-secondary)', textDecoration: 'none' }}> LinkedIn</a></span>
                         </div>
                     </header>
 
@@ -54,10 +54,10 @@ export default function Resume() {
 
                     <section style={{ marginBottom: '3.5rem' }}>
                         <h2 style={{ fontSize: '1.5rem', color: 'var(--primary)', marginBottom: '1.5rem', borderBottom: '1px solid var(--border)', paddingBottom: '0.5rem' }}>Technical Skills</h2>
-                        <div style={{ display: 'grid', gridTemplateColumns: '150px 1fr', gap: '1rem' }}>
+                        <div className="skills-grid" style={{ display: 'grid', gridTemplateColumns: '150px 1fr', gap: '1rem' }}>
                             {Object.entries(portfolioData.skills).map(([cat, skills]) => (
                                 <React.Fragment key={cat}>
-                                    <div className="mono" style={{ fontSize: '0.7rem', color: 'var(--text-muted)', paddingTop: '0.2rem' }}>{cat}</div>
+                                    <div className="mono skills-cat" style={{ fontSize: '0.7rem', color: 'var(--text-muted)', paddingTop: '0.2rem' }}>{cat}</div>
                                     <div style={{ color: 'var(--text-secondary)', fontSize: '0.95rem' }}>{skills.join(', ')}</div>
                                 </React.Fragment>
                             ))}
@@ -65,7 +65,7 @@ export default function Resume() {
                     </section>
 
                     <section>
-                        <h2 style={{ fontSize: '1.5rem', color: 'var(--primary)', marginBottom: '1.5rem', borderBottom: '1px solid var(--border)', paddingBottom: '0.5rem' }}>Experience & Projects</h2>
+                        <h2 style={{ fontSize: '1.5rem', color: 'var(--primary)', marginBottom: '1.5rem', borderBottom: '1px solid var(--border)', paddingBottom: '0.5rem' }}>Technical Experience</h2>
                         {portfolioData.projects.slice(0, 3).map((project) => (
                             <div key={project.id} style={{ marginBottom: '2rem' }}>
                                 <h3 style={{ fontSize: '1.2rem', fontWeight: 700, marginBottom: '0.4rem' }}>{project.title}</h3>
@@ -78,8 +78,6 @@ export default function Resume() {
                     </section>
                 </div>
             </div>
-            {/* Needs React import for React.Fragment in some environments if not globally available in Next.js 13+ but usually it is */}
-            <script dangerouslySetInnerHTML={{ __html: `import React from 'react';` }} />
         </div>
     );
 }
