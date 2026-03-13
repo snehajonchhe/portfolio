@@ -46,11 +46,6 @@ export default function Navbar() {
                             </Link>
                         </li>
                     ))}
-                    <li>
-                        <a href="/Muskan_Jonchhe_Resume.pdf" target="_blank" className="btn btn-outline" style={{ padding: '0.5rem 1rem', fontSize: '0.8rem' }}>
-                            RESUME <ArrowUpRight size={14} />
-                        </a>
-                    </li>
                 </ul>
             </div>
             <style jsx>{`
